@@ -1,0 +1,14 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-04-29T09:21:08.859+01:00  INFO 7640 --- [tp2-bibliotheque] [           main] t.l.t.Tp2BibliothequeApplication         : Starting Tp2BibliothequeApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 7640 (C:\Users\rafaa\Desktop\tp2\target\tp2-bibliotheque-0.0.1-SNAPSHOT.jar started by rafaa in C:\Users\rafaa\Desktop\tp2)
+2026-04-29T09:21:08.870+01:00  INFO 7640 --- [tp2-bibliotheque] [           main] t.l.t.Tp2BibliothequeApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-04-29T09:21:08.871+01:00 DEBUG 7640 --- [tp2-bibliotheque] [           main] o.s.boot.SpringApplication               : Loading source class tn.lglsi.tp2bibliotheque.Tp2BibliothequeApplication
+2026-04-29T09:21:09.006+01:00 DEBUG 7640 --- [tp2-bibliotheque] [           main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@2a3888c1

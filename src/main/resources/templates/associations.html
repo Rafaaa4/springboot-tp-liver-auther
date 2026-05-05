@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affectation Auteur</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="content-box">
+    <h1>Affectation Auteur</h1>
+    <p class="url-hint">localhost:8080/livre/affecterAuteur</p>
+
+    <hr>
+
+    <h2>Affectation des auteurs aux livres</h2>
+    <form th:action="@{/associations}" th:object="${associationForm}" method="post" class="simple-form narrow-form">
+        <label for="livreId">Livre :</label>
+        <select id="livreId" th:field="*{livreId}">
+            <option value="">Sélectionner un livre</option>
+            <option th:each="livre : ${livres}" th:value="${livre.id}" th:text="${livre.titre}"></option>
+        </select>
+        <small class="error" th:if="${#fields.hasErrors('livreId')}" th:errors="*{livreId}"></small>
+
+        <label for="auteurId">Auteur :</label>
+        <select id="auteurId" th:field="*{auteurId}">
+            <option value="">Sélectionner un auteur</option>
+            <option th:each="auteur : ${auteurs}" th:value="${auteur.id}" th:text="${auteur.nom}"></option>
+        </select>
+        <small class="error" th:if="${#fields.hasErrors('auteurId')}" th:errors="*{auteurId}"></small>
+        <small class="error" th:if="${associationErreur}" th:text="${associationErreur}"></small>
+
+        <button type="submit" class="btn-blue-small">Ajouter</button>
+    </form>
+
+    <hr>
+
+    <h2>Liste de tous les auteurs</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom Prénom</th>
+            <th>Points</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(auteurs)}">
+            <td colspan="3"></td>
+        </tr>
+        <tr th:each="auteur : ${auteurs}">
+            <td th:text="${auteur.id}"></td>
+            <td th:text="${auteur.nom}"></td>
+            <td th:text="${auteur.points}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}" class="back-link">← Retour au Menu</a>
+</main>
+</body>
+</html>

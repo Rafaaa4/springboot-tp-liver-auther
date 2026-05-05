@@ -1,0 +1,10 @@
+tn\lglsi\tp2bibliotheque\model\Livre.class
+tn\lglsi\tp2bibliotheque\repository\LivreRepository.class
+tn\lglsi\tp2bibliotheque\Tp2BibliothequeApplication.class
+tn\lglsi\tp2bibliotheque\model\Auteur.class
+tn\lglsi\tp2bibliotheque\web\AssociationForm.class
+tn\lglsi\tp2bibliotheque\service\BibliothequeService.class
+tn\lglsi\tp2bibliotheque\web\AuteurForm.class
+tn\lglsi\tp2bibliotheque\repository\AuteurRepository.class
+tn\lglsi\tp2bibliotheque\controller\BibliothequeController.class
+tn\lglsi\tp2bibliotheque\web\LivreForm.class

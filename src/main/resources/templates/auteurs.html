@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Auteurs</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="content-box">
+    <h1>Gestion des Auteurs</h1>
+
+    <form th:action="@{/auteurs}" th:object="${auteurForm}" method="post" class="simple-form">
+        <label for="nom">Nom et prénom :</label>
+        <input id="nom" type="text" th:field="*{nom}">
+        <small class="error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></small>
+        <button type="submit" class="btn-green">Ajouter</button>
+    </form>
+
+    <hr>
+
+    <h2>Liste des Auteurs</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom et Prénom</th>
+            <th>NbrePoints</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(auteurs)}">
+            <td colspan="3"></td>
+        </tr>
+        <tr th:each="auteur : ${auteurs}">
+            <td th:text="${auteur.id}"></td>
+            <td th:text="${auteur.nom}"></td>
+            <td th:text="${auteur.points}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <hr>
+    <a th:href="@{/}" class="back-link">← Retour au Menu</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Livres</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="content-box">
+    <h1>Gestion des Livres</h1>
+
+    <hr>
+
+    <form th:action="@{/livres}" th:object="${livreForm}" method="post" class="simple-form">
+        <label for="isbn">ISBN :</label>
+        <input id="isbn" type="text" th:field="*{isbn}">
+        <small class="error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></small>
+
+        <label for="titre">Titre :</label>
+        <input id="titre" type="text" th:field="*{titre}">
+        <small class="error" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></small>
+
+        <label for="anneeParution">Année de parution :</label>
+        <input id="anneeParution" type="number" min="0" th:field="*{anneeParution}">
+        <small class="error" th:if="${#fields.hasErrors('anneeParution')}" th:errors="*{anneeParution}"></small>
+
+        <p class="error" th:if="${livreErreur}" th:text="${livreErreur}"></p>
+        <button type="submit" class="btn-green">Ajouter</button>
+    </form>
+
+    <hr>
+
+    <h2>Liste des Livres</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ISBN</th>
+            <th>Titre</th>
+            <th>Année de parution</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(livres)}">
+            <td colspan="3"></td>
+        </tr>
+        <tr th:each="livre : ${livres}">
+            <td th:text="${livre.isbn}"></td>
+            <td th:text="${livre.titre}"></td>
+            <td th:text="${livre.anneeParution}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}" class="back-link">← Retour au Menu</a>
+</main>
+</body>
+</html>

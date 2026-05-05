@@ -1,0 +1,7 @@
+package tn.lglsi.tp2bibliotheque.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import tn.lglsi.tp2bibliotheque.model.Auteur;
+
+public interface AuteurRepository extends JpaRepository<Auteur, Long> {
+}
